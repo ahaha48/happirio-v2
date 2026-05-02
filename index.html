@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happirio ｜ 開運・占いポータル</title>
+<meta name="description" content="Happirio の無料占いポータル。おみくじ・タロット・星座占い・血液型占い・四柱推命で、今日の運勢をやさしく受け取れます。">
+<style>
+:root {
+  --ink: #1f2440;
+  --ink-soft: #53556a;
+  --midnight: #081735;
+  --midnight-2: #0d2149;
+  --gold: #c59a4a;
+  --gold-soft: #e8d2aa;
+  --paper: #fffaf2;
+  --paper-2: #f8efe5;
+  --line: rgba(166, 128, 70, 0.28);
+  --line-strong: rgba(166, 128, 70, 0.48);
+  --rose: #cc7a83;
+  --violet: #8a79b4;
+  --blue: #5f7fab;
+  --sage: #659979;
+  --umber: #9b7a45;
+  --shadow: 0 16px 44px rgba(20, 25, 54, 0.12);
+  --container: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(197, 154, 74, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #fffdf8 0%, #fbf3ea 48%, #f7efe7 100%);
+  background-size: 96px 96px, auto;
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(120deg, transparent 0 46%, rgba(197, 154, 74, 0.16) 47%, transparent 48% 100%),
+    linear-gradient(60deg, transparent 0 47%, rgba(136, 149, 190, 0.12) 48%, transparent 49% 100%);
+  background-size: 160px 160px, 220px 220px;
+  opacity: 0.42;
+  z-index: -2;
+}
+
+body::after {
+  content: "✦  ✧  ✦  ✧";
+  position: fixed;
+  inset: 98px 0 auto 0;
+  pointer-events: none;
+  color: rgba(197, 154, 74, 0.22);
+  font-size: 2rem;
+  letter-spacing: 2.6rem;
+  white-space: nowrap;
+  transform: translateX(4vw);
+  z-index: -1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.container {
+  width: min(calc(100% - 40px), var(--container));
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 251, 246, 0.92);
+  border-bottom: 1px solid rgba(197, 154, 74, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.header-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(255, 252, 248, 0.9);
+  box-shadow: inset 0 0 0 5px rgba(197, 154, 74, 0.08);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(197, 154, 74, 0.72);
+  border-radius: 50%;
+}
+
+.brand-mark::before {
+  width: 34px;
+  height: 34px;
+}
+
+.brand-mark::after {
+  width: 16px;
+  height: 16px;
+  right: 6px;
+  top: 9px;
+  background: var(--paper);
+}
+
+.brand-star {
+  position: relative;
+  z-index: 1;
+  font-size: 1.2rem;
+  transform: translate(-4px, -1px);
+}
+
+.brand-title {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.62rem;
+  color: #76694f;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  color: #2f3148;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.site-nav a {
+  position: relative;
+  padding: 28px 0 24px;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 19px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.2s ease, left 0.2s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  left: 0;
+  width: 100%;
+}
+
+.nav-cta,
+.button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-cta {
+  flex: 0 0 auto;
+  min-width: 164px;
+  padding: 0 22px;
+  background: var(--midnight);
+  color: #f5dcaa;
+  box-shadow: 0 8px 18px rgba(8, 23, 53, 0.22), inset 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.button {
+  min-width: 210px;
+  padding: 0 24px;
+  font-weight: 700;
+}
+
+.button-primary {
+  background: var(--midnight);
+  color: #f7ddb1;
+  box-shadow: 0 12px 28px rgba(8, 23, 53, 0.22), inset 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.button-ghost {
+  background: rgba(255, 253, 250, 0.86);
+  color: var(--ink);
+}
+
+.nav-cta:hover,
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(8, 23, 53, 0.18);
+}
+
+.hero {
+  position: relative;
+  min-height: 620px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(197, 154, 74, 0.22);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 251, 246, 0.98) 0%, rgba(255, 251, 246, 0.92) 36%, rgba(255, 251, 246, 0.22) 62%, rgba(8, 23, 53, 0.02) 100%),
+    url("assets/happirio-hero.png") right center / auto 100% no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 124px;
+  background: linear-gradient(180deg, rgba(255, 251, 246, 0), #fffaf4 76%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: minmax(0, 640px) 1fr;
+  align-items: center;
+  padding: 70px 0 128px;
+}
+
+.hero-copy {
+  padding-top: 10px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+.hero-kicker::before,
+.hero-kicker::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: var(--gold-soft);
+}
+
+.hero h1 {
+  margin: 0;
+  color: #2d2940;
+  font-size: 2.86rem;
+  line-height: 1.55;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hero-lead {
+  margin: 26px 0 0;
+  color: #4d4656;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  line-height: 2.1;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  color: #6b6070;
+  font-size: 0.86rem;
+}
+
+.hero-note span {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.kanshi-overview {
+  position: relative;
+  z-index: 5;
+  margin-top: -82px;
+}
+
+.kanshi-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 18px;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.kanshi-card {
+  min-height: 126px;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid rgba(197, 154, 74, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.sigil {
+  width: 76px;
+  height: 76px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(236, 227, 217, 0.64));
+  overflow: hidden;
+}
+
+.sigil::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-top: 1px solid rgba(197, 154, 74, 0.5);
+  border-bottom: 1px solid rgba(109, 121, 171, 0.38);
+  transform: rotate(-16deg);
+}
+
+.sigil::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    0 0 0 13px rgba(197, 154, 74, 0.1),
+    0 22px 0 rgba(93, 111, 168, 0.36);
+}
+
+.sigil-moon::after {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  box-shadow:
+    inset -8px 0 0 currentColor,
+    0 18px 0 rgba(93, 111, 168, 0.36);
+}
+
+.sigil-sun::after {
+  box-shadow:
+    0 0 0 11px rgba(197, 154, 74, 0.1),
+    0 0 0 19px rgba(197, 154, 74, 0.08);
+}
+
+.kanshi-label {
+  margin: 0;
+  color: #2f3148;
+  font-size: 1.35rem;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+}
+
+.kanshi-label::after {
+  content: "";
+  display: block;
+  width: 86px;
+  height: 1px;
+  margin: 10px 0 0;
+  background: var(--gold-soft);
+}
+
+.kanshi-desc {
+  margin: 9px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.kanshi-live {
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.section-compact {
+  padding-top: 54px;
+}
+
+.section-heading {
+  max-width: 680px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.section-heading .ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+
+.section-heading .ornament::before,
+.section-heading .ornament::after {
+  content: "";
+  width: 88px;
+  height: 1px;
+  background: var(--gold-soft);
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--midnight);
+  font-size: 2.05rem;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+}
+
+.section-heading p {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.fortune-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.fortune-card {
+  min-height: 316px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 18px;
+  border: 1px solid rgba(197, 154, 74, 0.24);
+  border-radius: 8px;
+  background: rgba(255, 253, 249, 0.82);
+  box-shadow: 0 10px 28px rgba(45, 38, 54, 0.07);
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fortune-card:hover,
+.fortune-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(197, 154, 74, 0.58);
+  box-shadow: 0 18px 36px rgba(45, 38, 54, 0.12);
+  outline: none;
+}
+
+.fortune-icon {
+  width: 94px;
+  height: 94px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 2rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.28));
+}
+
+.fortune-icon::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.24;
+}
+
+.fortune-card:nth-child(1) .fortune-icon,
+.fortune-card:nth-child(1) .fortune-no,
+.fortune-card:nth-child(1) .card-arrow {
+  color: var(--rose);
+}
+
+.fortune-card:nth-child(2) .fortune-icon,
+.fortune-card:nth-child(2) .fortune-no,
+.fortune-card:nth-child(2) .card-arrow {
+  color: var(--violet);
+}
+
+.fortune-card:nth-child(3) .fortune-icon,
+.fortune-card:nth-child(3) .fortune-no,
+.fortune-card:nth-child(3) .card-arrow {
+  color: var(--blue);
+}
+
+.fortune-card:nth-child(4) .fortune-icon,
+.fortune-card:nth-child(4) .fortune-no,
+.fortune-card:nth-child(4) .card-arrow {
+  color: var(--sage);
+}
+
+.fortune-card:nth-child(5) .fortune-icon,
+.fortune-card:nth-child(5) .fortune-no,
+.fortune-card:nth-child(5) .card-arrow {
+  color: var(--umber);
+}
+
+.fortune-no {
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fortune-card h3 {
+  margin: 8px 0 0;
+  color: var(--midnight);
+  font-size: 1.28rem;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+}
+
+.fortune-card p {
+  margin: 10px 0 18px;
+  color: #4b4c5f;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.card-arrow {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  margin-top: auto;
+  border-radius: 50%;
+  background: var(--card-arrow-color, currentColor);
+}
+
+.fortune-card:nth-child(1) .card-arrow {
+  --card-arrow-color: var(--rose);
+}
+
+.fortune-card:nth-child(2) .card-arrow {
+  --card-arrow-color: var(--violet);
+}
+
+.fortune-card:nth-child(3) .card-arrow {
+  --card-arrow-color: var(--blue);
+}
+
+.fortune-card:nth-child(4) .card-arrow {
+  --card-arrow-color: var(--sage);
+}
+
+.fortune-card:nth-child(5) .card-arrow {
+  --card-arrow-color: var(--umber);
+}
+
+.card-arrow span {
+  color: #fff;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.story-band {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 230px 1fr 260px;
+  gap: 26px;
+  align-items: center;
+  padding: 30px 36px;
+  border: 1px solid rgba(197, 154, 74, 0.28);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(239, 230, 246, 0.72), rgba(255, 252, 248, 0.92) 48%, rgba(236, 222, 196, 0.72)),
+    #fffaf4;
+  box-shadow: 0 10px 28px rgba(45, 38, 54, 0.08);
+}
+
+.geometry {
+  width: 170px;
+  height: 170px;
+  justify-self: center;
+  position: relative;
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+}
+
+.geometry::before,
+.geometry::after {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(197, 154, 74, 0.42);
+  transform: rotate(24deg);
+}
+
+.geometry::after {
+  inset: 42px;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+.story-copy h2 {
+  margin: 0;
+  color: var(--midnight);
+  font-size: 1.55rem;
+  letter-spacing: 0.14em;
+  line-height: 1.55;
+}
+
+.story-copy h2::after {
+  content: "";
+  display: block;
+  width: min(100%, 430px);
+  height: 1px;
+  margin: 13px 0 18px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.story-copy p {
+  margin: 0;
+  color: #474a5b;
+  font-size: 0.92rem;
+}
+
+.torii-scene {
+  min-height: 150px;
+  position: relative;
+}
+
+.torii-moon {
+  position: absolute;
+  right: 58px;
+  top: 6px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 154, 74, 0.32);
+  background:
+    linear-gradient(135deg, rgba(197, 154, 74, 0.18), rgba(255, 255, 255, 0.2));
+}
+
+.torii-gate {
+  position: absolute;
+  right: 34px;
+  bottom: 26px;
+  width: 148px;
+  height: 82px;
+  color: var(--gold);
+}
+
+.torii-gate::before,
+.torii-gate::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  opacity: 0.72;
+}
+
+.torii-gate::before {
+  left: 8px;
+  right: 8px;
+  top: 10px;
+  height: 8px;
+  box-shadow: 0 18px 0 currentColor;
+}
+
+.torii-gate::after {
+  left: 42px;
+  top: 18px;
+  width: 10px;
+  height: 62px;
+  box-shadow: 52px 0 0 currentColor;
+}
+
+.outside-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.outside-card {
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: 62px 1fr 38px;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border: 1px solid rgba(197, 154, 74, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 253, 249, 0.78);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.outside-card:hover,
+.outside-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(45, 38, 54, 0.1);
+  outline: none;
+}
+
+.outside-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.outside-card:nth-child(1) .outside-icon {
+  background: #111217;
+}
+
+.outside-card:nth-child(2) .outside-icon {
+  background: #d95b56;
+}
+
+.outside-card:nth-child(3) .outside-icon {
+  background: #61aa83;
+}
+
+.outside-card h3 {
+  margin: 0;
+  color: var(--midnight);
+  font-size: 1.18rem;
+  line-height: 1.2;
+}
+
+.outside-card p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.outside-arrow {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 154, 74, 0.3);
+  border-radius: 50%;
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.site-footer {
+  color: #fff4d8;
+  background:
+    linear-gradient(90deg, rgba(197, 154, 74, 0.12) 1px, transparent 1px),
+    linear-gradient(180deg, var(--midnight) 0%, #06122b 100%);
+  background-size: 84px 84px, auto;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) 1fr 1fr minmax(250px, 1.35fr);
+  gap: 34px;
+  padding: 44px 0 30px;
+}
+
+.footer-brand .brand {
+  color: #fff4d8;
+}
+
+.footer-brand .brand-title {
+  color: #fff4d8;
+}
+
+.footer-brand .brand-subtitle {
+  color: #cfb87d;
+}
+
+.footer-brand p,
+.footer-col a,
+.footer-col p {
+  color: rgba(255, 244, 216, 0.78);
+  font-size: 0.86rem;
+}
+
+.footer-brand p {
+  margin: 18px 0 0;
+}
+
+.footer-col h2,
+.footer-col h3 {
+  margin: 0 0 13px;
+  color: #e5c985;
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-col li + li {
+  margin-top: 8px;
+}
+
+.footer-col a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.socials a {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(229, 201, 133, 0.48);
+  border-radius: 50%;
+  color: #e5c985;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 700;
+}
+
+.mail-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mail-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(229, 201, 133, 0.48);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mail-form input::placeholder {
+  color: rgba(255, 244, 216, 0.58);
+}
+
+.mail-form button {
+  min-height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--midnight);
+  background: linear-gradient(180deg, #ddb76f, #c59a4a);
+  cursor: pointer;
+}
+
+.copyright {
+  padding: 16px 0 22px;
+  border-top: 1px solid rgba(229, 201, 133, 0.22);
+  color: rgba(255, 244, 216, 0.64);
+  text-align: center;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 1080px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 14px 0;
+  }
+
+  .brand {
+    min-width: auto;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 22px;
+    overflow-x: auto;
+    border-top: 1px solid rgba(197, 154, 74, 0.14);
+  }
+
+  .site-nav a {
+    padding: 12px 0 10px;
+  }
+
+  .site-nav a::after {
+    bottom: 7px;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(90deg, rgba(255, 251, 246, 0.98) 0%, rgba(255, 251, 246, 0.92) 42%, rgba(255, 251, 246, 0.3) 74%, rgba(8, 23, 53, 0.04) 100%),
+      url("assets/happirio-hero.png") right center / auto 100% no-repeat;
+  }
+
+  .fortune-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  body::after {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(255, 251, 246, 0.84) 0%, rgba(255, 251, 246, 0.97) 54%, #fffaf4 100%),
+      url("assets/happirio-hero.png") center top / 100% auto no-repeat;
+  }
+
+  .hero-inner {
+    min-height: 650px;
+    grid-template-columns: 1fr;
+    align-items: end;
+    padding: 300px 0 100px;
+  }
+
+  .hero h1 {
+    font-size: 2.32rem;
+    line-height: 1.55;
+  }
+
+  .hero-lead {
+    font-size: 0.96rem;
+  }
+
+  .kanshi-overview {
+    margin-top: -52px;
+  }
+
+  .kanshi-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .kanshi-card {
+    min-height: 112px;
+  }
+
+  .story-band {
+    grid-template-columns: 1fr;
+  }
+
+  .geometry,
+  .torii-scene {
+    display: none;
+  }
+
+  .outside-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: min(calc(100% - 28px), var(--container));
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-title {
+    font-size: 1.45rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.56rem;
+  }
+
+  .nav-cta {
+    min-width: 126px;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 0.82rem;
+  }
+
+  .site-nav {
+    font-size: 0.82rem;
+  }
+
+  .hero-inner {
+    min-height: 606px;
+    padding-top: 258px;
+    padding-bottom: 86px;
+  }
+
+  .hero h1 {
+    font-size: 1.86rem;
+  }
+
+  .hero-lead {
+    margin-top: 18px;
+    font-size: 0.88rem;
+    line-height: 2;
+  }
+
+  .hero-actions {
+    display: grid;
+    gap: 12px;
+  }
+
+  .button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-note {
+    align-items: flex-start;
+  }
+
+  .section {
+    padding: 54px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .section-heading .ornament::before,
+  .section-heading .ornament::after {
+    width: 44px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.48rem;
+  }
+
+  .kanshi-panel {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .kanshi-card {
+    grid-template-columns: 66px 1fr;
+    gap: 15px;
+    padding: 14px;
+  }
+
+  .sigil {
+    width: 62px;
+    height: 62px;
+  }
+
+  .kanshi-label {
+    font-size: 1.08rem;
+  }
+
+  .fortune-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fortune-card {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 88px 1fr 34px;
+    column-gap: 18px;
+    align-items: center;
+    padding: 18px;
+    text-align: left;
+  }
+
+  .fortune-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0;
+    font-size: 1.64rem;
+    grid-row: span 3;
+  }
+
+  .fortune-no {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .fortune-card h3 {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 4px 0 0;
+    font-size: 1.16rem;
+  }
+
+  .fortune-card p {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+  }
+
+  .fortune-card .card-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+
+  .story-band {
+    padding: 24px 20px;
+  }
+
+  .story-copy h2 {
+    font-size: 1.22rem;
+  }
+
+  .outside-card {
+    grid-template-columns: 54px 1fr 32px;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .outside-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    padding: 36px 0 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-inner {
+    padding-top: 230px;
+  }
+
+  .hero h1 {
+    font-size: 1.62rem;
+  }
+
+  .hero-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-kicker::before,
+  .hero-kicker::after {
+    width: 28px;
+  }
+
+  .fortune-card {
+    grid-template-columns: 72px 1fr 30px;
+    gap: 12px;
+  }
+
+  .fortune-icon {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="Happirio ホーム">
+      <span class="brand-mark" aria-hidden="true"><span class="brand-star">✦</span></span>
+      <span>
+        <strong class="brand-title">Happirio</strong>
+        <span class="brand-subtitle">KAIUN &amp; URANAI PORTAL</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="./index.html">ホーム</a>
+      <a href="#fortune">無料占い</a>
+      <a href="#today">今日の運勢</a>
+      <a href="#story">特集</a>
+      <a href="#links">コラム</a>
+      <a href="https://happirio.booth.pm/" target="_blank" rel="noopener">ショップ</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+
+    <a class="nav-cta" href="#fortune">無料で占う <span aria-hidden="true">✦</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker">今日の縁をひらく</div>
+        <h1 id="hero-title">星と縁と神のお告げで<br>あなたの今日を照らします</h1>
+        <p class="hero-lead">
+          毎日のひとときを、開運と共に。<br>
+          やさしく背中を押す、無料で楽しめる占いポータル
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#fortune">無料占いをはじめる <span aria-hidden="true">✦</span></a>
+          <a class="button button-ghost" href="#today">今日の運勢を見る <span aria-hidden="true">›</span></a>
+        </div>
+        <p class="hero-note">
+          <span aria-hidden="true">☾</span>
+          <strong id="calDate">今日の日付を読み込み中</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kanshi-overview" id="today" aria-label="今日の干支">
+    <div class="container">
+      <div class="kanshi-panel">
+        <article class="kanshi-card">
+          <div class="sigil sigil-sun" aria-hidden="true"></div>
+          <div>
+            <h2 class="kanshi-label">年 干 支</h2>
+            <p class="kanshi-desc">あなたの生まれ持つ本質や大きな流れを示します。</p>
+            <div class="kanshi-live"><span id="kanYear"></span> <span id="kanYearRead"></span></div>
+          </div>
+        </article>
+
+        <article class="kanshi-card">
+          <div class="sigil sigil-moon" aria-hidden="true"></div>
+          <div>
+            <h2 class="kanshi-label">月 干 支</h2>
+            <p class="kanshi-desc">今の運気のテーマや心の状態を映し出します。</p>
+            <div class="kanshi-live"><span id="kanMonth"></span> <span id="kanMonthRead"></span></div>
+          </div>
+        </article>
+
+        <article class="kanshi-card">
+          <div class="sigil" aria-hidden="true"></div>
+          <div>
+            <h2 class="kanshi-label">日 干 支</h2>
+            <p class="kanshi-desc">今日の運気や行動のヒントをそっと教えてくれます。</p>
+            <div class="kanshi-live"><span id="kanDay"></span> <span id="kanDayRead"></span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-compact" id="fortune">
+    <div class="container">
+      <div class="section-heading">
+        <div class="ornament" aria-hidden="true">✦</div>
+        <h2>無料占い</h2>
+        <p>気になる運勢を、いろいろな方法で楽しめます</p>
+      </div>
+
+      <div class="fortune-grid">
+        <a class="fortune-card" href="./omikuji/index.html">
+          <div class="fortune-icon" aria-hidden="true">御</div>
+          <div class="fortune-no">01</div>
+          <h3>おみくじ占い</h3>
+          <p>大吉から大凶まで七段階。今日の縁と運気を神様に問います。</p>
+          <div class="card-arrow" aria-hidden="true"><span>›</span></div>
+        </a>
+
+        <a class="fortune-card" href="./tarot/index.html">
+          <div class="fortune-icon" aria-hidden="true">☾</div>
+          <div class="fortune-no">02</div>
+          <h3>タロット占い</h3>
+          <p>大アルカナ22枚が導く宇宙の意志。一枚引きと二者択一から選べます。</p>
+          <div class="card-arrow" aria-hidden="true"><span>›</span></div>
+        </a>
+
+        <a class="fortune-card" href="./horoscope/index.html">
+          <div class="fortune-icon" aria-hidden="true">♈</div>
+          <div class="fortune-no">03</div>
+          <h3>星座占い</h3>
+          <p>12星座の今日の総合・恋愛・仕事運。ラッキーアイテムと行動指針も。</p>
+          <div class="card-arrow" aria-hidden="true"><span>›</span></div>
+        </a>
+
+        <a class="fortune-card" href="./blood_fotune/happirio_blood_fortune_v2.html">
+          <div class="fortune-icon" aria-hidden="true">AB</div>
+          <div class="fortune-no">04</div>
+          <h3>血液型占い</h3>
+          <p>血液型と生年月日で読み解く今日の運勢。相性占いも楽しめます。</p>
+          <div class="card-arrow" aria-hidden="true"><span>›</span></div>
+        </a>
+
+        <a class="fortune-card" href="./shichusuimei/index.html">
+          <div class="fortune-icon" aria-hidden="true">命</div>
+          <div class="fortune-no">05</div>
+          <h3>四柱推命</h3>
+          <p>生年月日時と生誕地から命式を算出。格局・大運・天冲殺まで本格鑑定。</p>
+          <div class="card-arrow" aria-hidden="true"><span>›</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="container">
+      <div class="story-band">
+        <div class="geometry" aria-hidden="true"></div>
+        <div class="story-copy">
+          <h2>毎日のひとときを、開運と共に</h2>
+          <p>
+            Happirioは、星や神の声に耳を澄ませ、あなたの毎日に寄り添う占いポータルです。
+            恋愛や仕事、人間関係や将来のこと。迷いや不安をやさしく受け止め、
+            前向きな一歩を踏み出すためのヒントをお届けします。
+          </p>
+        </div>
+        <div class="torii-scene" aria-hidden="true">
+          <div class="torii-moon"></div>
+          <div class="torii-gate"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-compact" id="links">
+    <div class="container">
+      <div class="section-heading">
+        <div class="ornament" aria-hidden="true">✦</div>
+        <h2>Happirioの世界をもっと楽しむ</h2>
+      </div>
+
+      <div class="outside-grid">
+        <a class="outside-card" href="https://x.com/Happirio_" target="_blank" rel="noopener">
+          <div class="outside-icon" aria-hidden="true">X</div>
+          <div>
+            <h3>X</h3>
+            <p>最新情報や開運メッセージ</p>
+          </div>
+          <div class="outside-arrow" aria-hidden="true">›</div>
+        </a>
+
+        <a class="outside-card" href="https://happirio.booth.pm/" target="_blank" rel="noopener">
+          <div class="outside-icon" aria-hidden="true">B</div>
+          <div>
+            <h3>BOOTH</h3>
+            <p>作品・アイテムを見る</p>
+          </div>
+          <div class="outside-arrow" aria-hidden="true">›</div>
+        </a>
+
+        <a class="outside-card" href="https://note.com/happirio" target="_blank" rel="noopener">
+          <div class="outside-icon" aria-hidden="true">n</div>
+          <div>
+            <h3>note</h3>
+            <p>読みもの・コラムを読む</p>
+          </div>
+          <div class="outside-arrow" aria-hidden="true">›</div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="./index.html" aria-label="Happirio ホーム">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-star">✦</span></span>
+        <span>
+          <strong class="brand-title">Happirio</strong>
+          <span class="brand-subtitle">KAIUN &amp; URANAI PORTAL</span>
+        </span>
+      </a>
+      <p>あなたの毎日に、小さな光と開運を</p>
+      <div class="socials">
+        <a href="https://x.com/Happirio_" target="_blank" rel="noopener" aria-label="X">X</a>
+        <a href="https://happirio.booth.pm/" target="_blank" rel="noopener" aria-label="BOOTH">B</a>
+        <a href="https://note.com/happirio" target="_blank" rel="noopener" aria-label="note">n</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h2>占いメニュー</h2>
+      <ul>
+        <li><a href="#fortune">無料占い</a></li>
+        <li><a href="#today">今日の運勢</a></li>
+        <li><a href="#story">特集</a></li>
+        <li><a href="https://note.com/happirio" target="_blank" rel="noopener">コラム</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Happirioについて</h2>
+      <ul>
+        <li><a href="#story">Happirioとは</a></li>
+        <li><a href="#links">運営者情報</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>開運のヒントをお届けします</h2>
+      <p>メール登録で、毎日の運勢や特集情報をお届け。</p>
+      <form class="mail-form" action="#" method="post">
+        <label for="mail" class="visually-hidden">メールアドレス</label>
+        <input id="mail" type="email" name="email" placeholder="メールアドレスを入力">
+        <button type="submit">登録する <span aria-hidden="true">✦</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="copyright">© Happirio All Rights Reserved.</div>
+</footer>
+
+<script>
+(function() {
+  const KAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+  const SHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+  const KAN_R = ['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'];
+  const SHI_R = ['ね','うし','とら','う','たつ','み','うま','ひつじ','さる','とり','いぬ','い'];
+  const DOW = ['日','月','火','水','木','金','土'];
+
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+
+  const yStem = ((year - 4) % 10 + 10) % 10;
+  const yBranch = ((year - 4) % 12 + 12) % 12;
+
+  const SETSU = [
+    { m:1, d:6, b:1, n:11 },
+    { m:2, d:4, b:2, n:0 },
+    { m:3, d:6, b:3, n:1 },
+    { m:4, d:5, b:4, n:2 },
+    { m:5, d:6, b:5, n:3 },
+    { m:6, d:6, b:6, n:4 },
+    { m:7, d:7, b:7, n:5 },
+    { m:8, d:7, b:8, n:6 },
+    { m:9, d:8, b:9, n:7 },
+    { m:10, d:8, b:10, n:8 },
+    { m:11, d:7, b:11, n:9 },
+    { m:12, d:7, b:0, n:10 },
+  ];
+
+  let mBranch = 0;
+  let mNumFromTora = 10;
+  for (let i = SETSU.length - 1; i >= 0; i--) {
+    const s = SETSU[i];
+    if (month > s.m || (month === s.m && day >= s.d)) {
+      mBranch = s.b;
+      mNumFromTora = s.n;
+      break;
+    }
+  }
+
+  const effYear = (month === 1 || (month === 2 && day < 4)) ? year - 1 : year;
+  const effYStem = ((effYear - 4) % 10 + 10) % 10;
+  const toraStart = ((effYStem % 5) * 2 + 2) % 10;
+  const mStem = (toraStart + mNumFromTora) % 10;
+
+  const base = new Date(2000, 0, 1);
+  const today = new Date(year, now.getMonth(), day);
+  const diff = Math.round((today - base) / 86400000);
+  const dIdx = ((diff + 54) % 60 + 60) % 60;
+  const dStem = dIdx % 10;
+  const dBranch = dIdx % 12;
+
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  setText('calDate', `${year}年${month}月${day}日（${DOW[now.getDay()]}）`);
+  setText('kanYear', KAN[yStem] + SHI[yBranch]);
+  setText('kanYearRead', KAN_R[yStem] + SHI_R[yBranch]);
+  setText('kanMonth', KAN[mStem] + SHI[mBranch]);
+  setText('kanMonthRead', KAN_R[mStem] + SHI_R[mBranch]);
+  setText('kanDay', KAN[dStem] + SHI[dBranch]);
+  setText('kanDayRead', KAN_R[dStem] + SHI_R[dBranch]);
+})();
+</script>
+</body>
+</html>
